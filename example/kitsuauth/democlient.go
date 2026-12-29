@@ -23,6 +23,7 @@ func (c *demoClient) showcase(ctx context.Context) error {
 	methods := []func(context.Context){
 		// Uncomment the methods you need to see their results. Run or build
 		// using -tags=debug to see the full HTTP request and response.
+		// Debug output may contain credentials and other sensitive information.
 		c.animeList,
 	}
 	for _, m := range methods {
