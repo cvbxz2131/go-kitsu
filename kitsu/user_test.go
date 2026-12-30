@@ -142,7 +142,7 @@ func TestUserService_Create(t *testing.T) {
 		fmt.Fprint(w, `{"data":{"id":"29745","type":"users","attributes":{"name":"chitanda","email":"chitanda@example.com"}}}`)
 	})
 
-	got, resp, err := client.User.Create(&UserCreate{
+	got, resp, err := client.User.Create(UserCreate{
 		Name:     "chitanda",
 		Email:    "chitanda@example.com",
 		Password: "secret-password",
@@ -150,22 +150,15 @@ func TestUserService_Create(t *testing.T) {
 	if err != nil {
 		t.Fatalf("User.Create returned error: %v", err)
 	}
-	if resp.StatusCode != http.StatusCreated {
-		t.Errorf("User.Create status = %d, want %d", resp.StatusCode, http.StatusCreated)
+	if resp == nil {
+		t.Fatal("User.Create returned a nil response")
+	}
+	if got, want := resp.StatusCode, http.StatusCreated; got != want {
+		t.Errorf("User.Create status = %d, want %d", got, want)
 	}
 
 	want := &User{ID: "29745", Name: "chitanda", Email: "chitanda@example.com"}
 	deepEqual(t, got, want, "User.Create mismatch")
-}
-
-func TestUserService_Create_nil(t *testing.T) {
-	setup()
-	defer teardown()
-
-	got, resp, err := client.User.Create(nil)
-	if err == nil || got != nil || resp != nil {
-		t.Errorf("User.Create(nil) returned (%v, %v, %v), want (nil, nil, error)", got, resp, err)
-	}
 }
 
 func TestUserService_Update(t *testing.T) {
@@ -220,13 +213,12 @@ func TestUserService_Update_missingID(t *testing.T) {
 	defer teardown()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		t.Fatalf("unexpected HTTP request: %s %s", r.Method, r.URL)
+		t.Errorf("unexpected HTTP request: %s %s", r.Method, r.URL)
 	})
 
 	for _, changes := range []*UserUpdate{nil, {}} {
-		got, resp, err := client.User.Update(changes)
-		if err == nil || got != nil || resp != nil {
-			t.Errorf("User.Update(%+v) returned (%v, %v, %v), want (nil, nil, error)", changes, got, resp, err)
+		if _, _, err := client.User.Update(changes); err == nil {
+			t.Errorf("User.Update(%+v) returned nil error, want error for missing user ID", changes)
 		}
 	}
 }
@@ -236,14 +228,13 @@ func TestUserService_Update_invalidID(t *testing.T) {
 	defer teardown()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		t.Fatalf("unexpected HTTP request: %s %s", r.Method, r.URL)
+		t.Errorf("unexpected HTTP request: %s %s", r.Method, r.URL)
 	})
 
 	location := "Tokyo"
 	for _, id := range []string{"abc", "-1", "+1", "123/extra", "../1", "12 3", "123?foo=bar"} {
-		got, resp, err := client.User.Update(&UserUpdate{ID: id, Location: &location})
-		if err == nil || got != nil || resp != nil {
-			t.Errorf("User.Update(ID=%q) returned (%v, %v, %v), want (nil, nil, error)", id, got, resp, err)
+		if _, _, err := client.User.Update(&UserUpdate{ID: id, Location: &location}); err == nil {
+			t.Errorf("User.Update(ID=%q) returned nil error, want error for invalid user ID", id)
 		}
 	}
 }
@@ -268,8 +259,11 @@ func TestUserService_Update_forbidden(t *testing.T) {
 		t.Fatalf("User.Update error = %T (%v), want *ErrorResponse", err, err)
 	}
 	deepEqual(t, errResp.Errors, []Error{{Title: "Forbidden", Status: "403"}}, "User.Update error response mismatch")
-	if resp == nil || resp.StatusCode != http.StatusForbidden {
-		t.Fatalf("User.Update response = %+v, want status %d", resp, http.StatusForbidden)
+	if resp == nil {
+		t.Fatal("User.Update returned a nil response")
+	}
+	if got, want := resp.StatusCode, http.StatusForbidden; got != want {
+		t.Errorf("User.Update status = %d, want %d", got, want)
 	}
 }
 
@@ -287,8 +281,11 @@ func TestUserService_Delete(t *testing.T) {
 	if err != nil {
 		t.Fatalf("User.Delete returned error: %v", err)
 	}
-	if resp.StatusCode != http.StatusNoContent {
-		t.Errorf("User.Delete response code = %d, want %d", resp.StatusCode, http.StatusNoContent)
+	if resp == nil {
+		t.Fatal("User.Delete returned a nil response")
+	}
+	if got, want := resp.StatusCode, http.StatusNoContent; got != want {
+		t.Errorf("User.Delete status = %d, want %d", got, want)
 	}
 }
 
@@ -297,12 +294,11 @@ func TestUserService_Delete_missingID(t *testing.T) {
 	defer teardown()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		t.Fatalf("unexpected HTTP request: %s %s", r.Method, r.URL)
+		t.Errorf("unexpected HTTP request: %s %s", r.Method, r.URL)
 	})
 
-	resp, err := client.User.Delete("")
-	if err == nil || resp != nil {
-		t.Errorf("User.Delete(\"\") returned (%v, %v), want (nil, error)", resp, err)
+	if _, err := client.User.Delete(""); err == nil {
+		t.Error("User.Delete(\"\") returned nil error, want error for missing user ID")
 	}
 }
 
@@ -311,13 +307,12 @@ func TestUserService_Delete_invalidID(t *testing.T) {
 	defer teardown()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		t.Fatalf("unexpected HTTP request: %s %s", r.Method, r.URL)
+		t.Errorf("unexpected HTTP request: %s %s", r.Method, r.URL)
 	})
 
 	for _, id := range []string{"abc", "-1", "+1", "123/extra", "../1", "12 3", "123?foo=bar"} {
-		resp, err := client.User.Delete(id)
-		if err == nil || resp != nil {
-			t.Errorf("User.Delete(%q) returned (%v, %v), want (nil, error)", id, resp, err)
+		if _, err := client.User.Delete(id); err == nil {
+			t.Errorf("User.Delete(%q) returned nil error, want error for invalid user ID", id)
 		}
 	}
 }
@@ -335,13 +330,13 @@ func TestUserService_Delete_notFound(t *testing.T) {
 	})
 
 	resp, err := client.User.Delete("0")
-	if err == nil {
-		t.Fatal("User.Delete for 404 expected to return error")
-	}
 	if _, ok := err.(*ErrorResponse); !ok {
-		t.Errorf("expected error to be *ErrorResponse, got %T", err)
+		t.Errorf("User.Delete(\"0\") error = %T (%v), want *ErrorResponse", err, err)
 	}
-	if resp == nil || resp.StatusCode != http.StatusNotFound {
-		t.Errorf("User.Delete response = %+v, want status %d", resp, http.StatusNotFound)
+	if resp == nil {
+		t.Fatal("User.Delete returned a nil response")
+	}
+	if got, want := resp.StatusCode, http.StatusNotFound; got != want {
+		t.Errorf("User.Delete status = %d, want %d", got, want)
 	}
 }

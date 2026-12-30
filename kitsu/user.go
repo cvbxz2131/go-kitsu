@@ -179,10 +179,7 @@ func isNumericID(id string) bool {
 }
 
 // Create creates a new User.
-func (s *UserService) Create(u *UserCreate, opts ...URLOption) (*User, *Response, error) {
-	if u == nil {
-		return nil, nil, fmt.Errorf("user is required")
-	}
+func (s *UserService) Create(u UserCreate, opts ...URLOption) (*User, *Response, error) {
 	urlStr := defaultAPIVersion + "users"
 	payload := &userCreatePayload{
 		Name:     u.Name,
