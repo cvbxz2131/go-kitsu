@@ -73,7 +73,7 @@ type Anime struct {
 	// "en_jp": "Shingeki no Kyojin"
 	//
 	// "ja_jp": "進撃の巨人"
-	Titles map[string]interface{} `jsonapi:"attr,titles,omitempty"`
+	Titles map[string]any `jsonapi:"attr,titles,omitempty"`
 
 	// Canonical title for the anime, e.g. Attack on Titan
 	CanonicalTitle string `jsonapi:"attr,canonicalTitle,omitempty"`
@@ -95,7 +95,7 @@ type Anime struct {
 	// "19": "40"
 	//
 	// "20": "13607"
-	RatingFrequencies map[string]interface{} `jsonapi:"attr,ratingFrequencies,omitempty"`
+	RatingFrequencies map[string]any `jsonapi:"attr,ratingFrequencies,omitempty"`
 
 	// e.g. 40405
 	UserCount int `jsonapi:"attr,userCount,omitempty"`
@@ -139,7 +139,7 @@ type Anime struct {
 	// "large": "https://media.kitsu.io/anime/poster_images/1/large.jpg?1431697256"
 	//
 	// "original: "https://media.kitsu.io/anime/poster_images/1/original.jpg?1431697256"
-	PosterImage map[string]interface{} `jsonapi:"attr,posterImage,omitempty"`
+	PosterImage map[string]any `jsonapi:"attr,posterImage,omitempty"`
 
 	// The URL template for the cover, e.g.
 	//
@@ -150,7 +150,7 @@ type Anime struct {
 	// "large": "https://media.kitsu.io/anime/cover_images/1/large.jpg?1416336000"
 	//
 	// "original": "https://media.kitsu.io/anime/cover_images/1/original.jpg?1416336000"
-	CoverImage map[string]interface{} `jsonapi:"attr,coverImage,omitempty"`
+	CoverImage map[string]any `jsonapi:"attr,coverImage,omitempty"`
 
 	// How many episodes the anime has, e.g. 25
 	EpisodeCount int `jsonapi:"attr,episodeCount,omitempty"`
@@ -202,7 +202,7 @@ type Casting struct {
 // BUG(google/jsonapi): Unmarshaling of fields which are of type struct or
 // map[string]string is not supported by google/jsonapi. A workaround for
 // fields such as Character.Image and User.Avatar is to use
-// map[string]interface{} instead.
+// map[string]any instead.
 //
 // See: https://github.com/google/jsonapi/issues/74
 //
@@ -227,12 +227,12 @@ type AnimeCharacter struct {
 // Character represents a Kitsu character like the fictional characters that
 // appear in anime, manga and drama. Character is a relationship of Casting.
 type Character struct {
-	ID          string                 `jsonapi:"primary,characters"`
-	Slug        string                 `jsonapi:"attr,slug"`
-	Name        string                 `jsonapi:"attr,name"`
-	MALID       float64                `jsonapi:"attr,malId"`
-	Description string                 `jsonapi:"attr,description"`
-	Image       map[string]interface{} `jsonapi:"attr,image"`
+	ID          string         `jsonapi:"primary,characters"`
+	Slug        string         `jsonapi:"attr,slug"`
+	Name        string         `jsonapi:"attr,name"`
+	MALID       float64        `jsonapi:"attr,malId"`
+	Description string         `jsonapi:"attr,description"`
+	Image       map[string]any `jsonapi:"attr,image"`
 }
 
 // AnimeStaff represents the staff of an Anime entry.
@@ -248,11 +248,11 @@ type AnimeStaff struct {
 // Person represents a person that is involved with a certain media. It can be
 // voice actors, animators, etc. Person is a relationship of Casting.
 type Person struct {
-	ID          string                 `jsonapi:"primary,people"`
-	Name        string                 `jsonapi:"attr,name"`
-	MALID       string                 `jsonapi:"attr,malId"`
-	Description string                 `jsonapi:"attr,description"`
-	Image       map[string]interface{} `jsonapi:"attr,image"`
+	ID          string         `jsonapi:"primary,people"`
+	Name        string         `jsonapi:"attr,name"`
+	MALID       string         `jsonapi:"attr,malId"`
+	Description string         `jsonapi:"attr,description"`
+	Image       map[string]any `jsonapi:"attr,image"`
 }
 
 // Show returns details for a specific Anime by providing a unique identifier

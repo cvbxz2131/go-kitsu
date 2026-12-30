@@ -11,13 +11,13 @@ import (
 	"github.com/google/jsonapi"
 )
 
-func isZeroOfUnderlyingType(x interface{}) bool {
+func isZeroOfUnderlyingType(x any) bool {
 	return reflect.DeepEqual(x, reflect.Zero(reflect.TypeOf(x)).Interface())
 }
 
 // Encode returns the JSON API encoding of v. It requires v to be a pointer to
 // struct or a slice of pointers to structs.
-func Encode(w io.Writer, v interface{}) (err error) {
+func Encode(w io.Writer, v any) (err error) {
 	const errFormat = "cannot encode type %T, need pointer to struct or slice of pointers to structs"
 	defer func() {
 		if r := recover(); r != nil {
@@ -34,14 +34,14 @@ func Encode(w io.Writer, v interface{}) (err error) {
 	switch t.Kind() {
 	default:
 		return fmt.Errorf(errFormat, v)
-	case reflect.Ptr:
+	case reflect.Pointer:
 		if t.Elem().Kind() != reflect.Struct {
 			return fmt.Errorf(errFormat, v)
 		}
 		return jsonapi.MarshalPayload(w, v)
 	case reflect.Slice:
 		s := reflect.ValueOf(v)
-		if s.Type().Elem().Kind() != reflect.Ptr {
+		if s.Type().Elem().Kind() != reflect.Pointer {
 			return fmt.Errorf(errFormat, v)
 		}
 		if s.Type().Elem().Elem().Kind() != reflect.Struct {
@@ -60,7 +60,7 @@ type extra struct {
 // Decode parses the JSON API encoded data and stores the result in the value
 // pointed to by v. It requires v to be a pointer to struct or pointer to
 // slice.
-func Decode(r io.Reader, v interface{}) (offset Offset, err error) {
+func Decode(r io.Reader, v any) (offset Offset, err error) {
 	const errFormat = "cannot decode to %T, need pointer to struct or pointer to slice"
 	defer func() {
 		if r := recover(); r != nil {
@@ -70,7 +70,7 @@ func Decode(r io.Reader, v interface{}) (offset Offset, err error) {
 			err = fmt.Errorf("cannot decode to %T: %v", v, r)
 		}
 	}()
-	if reflect.TypeOf(v).Kind() != reflect.Ptr {
+	if reflect.TypeOf(v).Kind() != reflect.Pointer {
 		return Offset{}, fmt.Errorf(errFormat, v)
 	}
 	val := reflect.Indirect(reflect.ValueOf(v))

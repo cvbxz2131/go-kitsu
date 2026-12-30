@@ -97,8 +97,8 @@ type User struct {
 	//
 	// It may also contain a meta object with additional dimensions objects for
 	// each previous Avatar type.
-	Avatar     map[string]interface{} `jsonapi:"attr,avatar,omitempty"`
-	CoverImage map[string]interface{} `jsonapi:"attr,coverImage,omitempty"`
+	Avatar     map[string]any `jsonapi:"attr,avatar,omitempty"`
+	CoverImage map[string]any `jsonapi:"attr,coverImage,omitempty"`
 
 	// Possible valued described by UserRatingSystem constants.
 	RatingSystem string `jsonapi:"attr,ratingSystem,omitempty"`

@@ -92,7 +92,7 @@ func TestClient_NewRequest(t *testing.T) {
 func TestClient_NewRequest_encode(t *testing.T) {
 	rating := 15
 	var tests = []struct {
-		in  interface{}
+		in  any
 		out string
 	}{
 		{

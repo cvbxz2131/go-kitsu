@@ -122,14 +122,14 @@ func TestUserService_Create(t *testing.T) {
 		testHeader(t, r, "Accept", defaultMediaType)
 		testHeader(t, r, "Content-Type", defaultMediaType)
 
-		var body map[string]interface{}
+		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("Could not decode user create request: %v", err)
 		}
-		wantBody := map[string]interface{}{
-			"data": map[string]interface{}{
+		wantBody := map[string]any{
+			"data": map[string]any{
 				"type": "users",
-				"attributes": map[string]interface{}{
+				"attributes": map[string]any{
 					"name":     "chitanda",
 					"email":    "chitanda@example.com",
 					"password": "secret-password",
@@ -171,15 +171,15 @@ func TestUserService_Update(t *testing.T) {
 		testHeader(t, r, "Content-Type", defaultMediaType)
 		testFormValues(t, r, values{"include": "waifu"})
 
-		var body map[string]interface{}
+		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("Could not decode user update request: %v", err)
 		}
-		wantBody := map[string]interface{}{
-			"data": map[string]interface{}{
+		wantBody := map[string]any{
+			"data": map[string]any{
 				"type": "users",
 				"id":   "29745",
-				"attributes": map[string]interface{}{
+				"attributes": map[string]any{
 					"about":            "",
 					"location":         "Kamiyama",
 					"theme":            UserThemeDark,

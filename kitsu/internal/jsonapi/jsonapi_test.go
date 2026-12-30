@@ -45,7 +45,7 @@ func TestEncode_invalidTypes(t *testing.T) {
 	a := 1
 
 	var tests = []struct {
-		in interface{}
+		in any
 	}{
 		{a},
 		{&a},

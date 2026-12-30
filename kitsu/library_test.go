@@ -362,7 +362,7 @@ func TestLibraryService_Create(t *testing.T) {
 	deepEqual(t, got, want, "create library return mismatch")
 }
 
-func deepEqual(t *testing.T, got, want interface{}, message string) {
+func deepEqual(t *testing.T, got, want any, message string) {
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("%s\nhave: %#+v\nwant: %#+v", message, got, want)
 		data, _ := json.Marshal(got)
@@ -382,15 +382,15 @@ func TestLibraryService_Update(t *testing.T) {
 		testHeader(t, r, "Content-Type", defaultMediaType)
 		testFormValues(t, r, values{"include": "anime"})
 
-		var body map[string]interface{}
+		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("Could not decode library entry update request: %v", err)
 		}
-		want := map[string]interface{}{
-			"data": map[string]interface{}{
+		want := map[string]any{
+			"data": map[string]any{
 				"type": "libraryEntries",
 				"id":   "1644",
-				"attributes": map[string]interface{}{
+				"attributes": map[string]any{
 					"progress":     float64(0),
 					"private":      false,
 					"notes":        "",

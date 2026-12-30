@@ -103,7 +103,7 @@ func TestAnimeService_Show_decodeAttributes(t *testing.T) {
 		Slug:                "attack-on-titan",
 		Synopsis:            "Several hundred years ago, humans were nearly exterminated by titans...",
 		CoverImageTopOffset: 263,
-		Titles: map[string]interface{}{
+		Titles: map[string]any{
 			"en":    "Attack on Titan",
 			"en_jp": "Shingeki no Kyojin",
 			"ja_jp": "進撃の巨人",
@@ -111,7 +111,7 @@ func TestAnimeService_Show_decodeAttributes(t *testing.T) {
 		CanonicalTitle:    "Attack on Titan",
 		AbbreviatedTitles: []string{"AoT", "AT"},
 		AverageRating:     "88.65",
-		RatingFrequencies: map[string]interface{}{
+		RatingFrequencies: map[string]any{
 			"0.5": "114",
 			"1.0": "279",
 			"1.5": "146",
@@ -125,10 +125,10 @@ func TestAnimeService_Show_decodeAttributes(t *testing.T) {
 		},
 		StartDate: "2013-04-07",
 		EndDate:   "2013-09-28",
-		PosterImage: map[string]interface{}{
+		PosterImage: map[string]any{
 			"original": "https://static.hummingbird.me/anime/7442/poster/$1.png",
 		},
-		CoverImage: map[string]interface{}{
+		CoverImage: map[string]any{
 			"original": "https://static.hummingbird.me/anime/7442/cover/$1.png",
 		},
 		EpisodeCount:   25,
@@ -390,7 +390,7 @@ func TestAnimeService_List_include(t *testing.T) {
 					Language: "Japanese",
 					Person:   &Person{ID: "47", Name: "Kouichi Yamadera", MALID: "11"},
 					Character: &Character{ID: "2", Name: "Spike Spiegel", MALID: 1,
-						Image: map[string]interface{}{"original": "https://media.kitsu.io/characters/images/2/original.jpg?1483096805"},
+						Image: map[string]any{"original": "https://media.kitsu.io/characters/images/2/original.jpg?1483096805"},
 					},
 				},
 			},
@@ -403,7 +403,7 @@ func TestAnimeService_List_include(t *testing.T) {
 					Language: "Japanese",
 					Person:   &Person{ID: "47", Name: "Kouichi Yamadera", MALID: "11"},
 					Character: &Character{ID: "2", Name: "Spike Spiegel", MALID: 1,
-						Image: map[string]interface{}{"original": "https://media.kitsu.io/characters/images/2/original.jpg?1483096805"},
+						Image: map[string]any{"original": "https://media.kitsu.io/characters/images/2/original.jpg?1483096805"},
 					},
 				},
 			},

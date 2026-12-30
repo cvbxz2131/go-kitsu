@@ -32,9 +32,9 @@ type LibraryEntry struct {
 
 	// Relationships.
 
-	User  *User       `jsonapi:"relation,user,omitempty"`
-	Anime *Anime      `jsonapi:"relation,anime,omitempty"`
-	Media interface{} `jsonapi:"relation,media,omitempty"`
+	User  *User  `jsonapi:"relation,user,omitempty"`
+	Anime *Anime `jsonapi:"relation,anime,omitempty"`
+	Media any    `jsonapi:"relation,media,omitempty"`
 }
 
 // Show returns details for a specific LibraryEntry by providing a unique identifier

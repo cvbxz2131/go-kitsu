@@ -164,7 +164,7 @@ func Include(relationships ...string) URLOption {
 // it will be resolved relative to the BaseURL of the Client. Relative URLs
 // should always be specified without a preceding slash. If body is specified,
 // it will be encoded to JSON and used as the request body.
-func (c *Client) NewRequest(method, urlStr string, body interface{}, opts ...URLOption) (*http.Request, error) {
+func (c *Client) NewRequest(method, urlStr string, body any, opts ...URLOption) (*http.Request, error) {
 	rel, err := url.Parse(urlStr)
 	if err != nil {
 		return nil, err
@@ -249,7 +249,7 @@ func newResponse(r *http.Response) *Response {
 //	c.client.Do(req, &anime)
 //
 // Do closes the response body on return.
-func (c *Client) Do(req *http.Request, v interface{}) (*Response, error) {
+func (c *Client) Do(req *http.Request, v any) (*Response, error) {
 
 	// Do HTTP request.
 	dumpRequest(req, true) // only when built with -tags=debug
